@@ -1,0 +1,47 @@
+# Requirements Traceability Matrix
+
+Status values are deliberately conservative: **planned** means no implementation exists; **foundation implemented — verification pending** means a Day 2 artefact exists but its final check is still pending in this session; **documented** means a requirement has been captured but not operationally delivered.
+
+| ID | Official requirement | Planned day(s) | Planned implementation files | Verification evidence | Current status |
+| --- | --- | --- | --- | --- | --- |
+| RT-01 | Analyze developer friction, focused work, interruptions, and context switching. | 2, 12, 15–21 | `docs/PROJECT_REQUIREMENTS.md`, `analytics/`, `frontend/` | Document review; deterministic analytics tests; dashboard evidence | Documented; analytics planned |
+| RT-02 | Do not treat output metrics as primary productivity metrics. | 2, 12, 20 | Requirements docs; dashboard metric copy | UI review and test fixtures | Documented; implementation planned |
+| RT-03 | Describe flow/cognitive load as behavioral proxies, not clinical measures. | 2, 15, 29–30 | Requirements, methodology, report | Documentation review | Documented |
+| RT-04 | Treat the 40% use case as illustrative; calculate findings from data. | 2, 19, 30 | Methodology, analytics tests, report | Deterministic computed results | Documented; calculation planned |
+| RT-05 | Provide deterministic mock GitHub events. | 3 | `ingestion/mock_apis/`, `ingestion/extractors/`, `tests/` | Fixture and extractor tests | Planned |
+| RT-06 | Provide deterministic mock Slack notifications, mentions, and CI/CD alerts. | 4 | `ingestion/mock_apis/`, `ingestion/extractors/`, `tests/` | Fixture and extractor tests | Planned |
+| RT-07 | Provide deterministic mock VSCode Activity Watch sessions, idle time, and app switches. | 5 | `ingestion/mock_apis/`, `ingestion/extractors/`, `tests/` | Fixture and extractor tests | Planned |
+| RT-08 | Include Jira ticket activity as an additional source. | 5 | `ingestion/mock_apis/`, `ingestion/extractors/`, `tests/` | Fixture and extractor tests | Planned |
+| RT-09 | Use configurable seeds and realistic synthetic activity scenarios. | 2, 3–5 | `.env.example`, mock API modules, fixtures | Same-seed reproducibility tests | Foundation documented; scenarios planned |
+| RT-10 | Use anonymized identifiers and exclude code, private messages, keystrokes, and unnecessary personal data. | 2, ongoing | `AGENTS.md`, data dictionary, validators, source fixtures | Contract/privacy tests and fixture review | Day 2 privacy boundary verified; source implementation planned |
+| RT-11 | Use Python for extraction and processing. | 2–5, 10, 16 | `pyproject.toml`, ingestion/processing modules | Unit tests and command evidence | Day 2 contract module verified; extraction/processing planned |
+| RT-12 | Use Apache Airflow for scheduled orchestration. | 6, 13 | `airflow/dags/`, Docker configuration | DAG run, task-log, and retry evidence | Planned |
+| RT-13 | Use ClickHouse for columnar/time-series event storage. | 8–13, 17 | `database/clickhouse/`, SQL files, Docker configuration | Connectivity, schema, load, query evidence | Planned |
+| RT-14 | Use Polars for cleaning, normalization, and flow calculations. | 10, 16 | `processing/` | Transformation/sessionization tests | Planned |
+| RT-15 | Use SQL for analytical queries. | 12, 17–19 | `analytics/sql/` | Query outputs and performance measurements | Planned |
+| RT-16 | Use React and Tremor.js for dashboard visualizations. | 7, 12, 20, 25–26 | `frontend/` | Component/render and UI-state tests | Planned |
+| RT-17 | Use FastAPI as the aggregated analytics layer. | 22–25 | `backend/` | Endpoint, validation, security, and integration tests | Planned |
+| RT-18 | Use Docker/Compose for reproducible local services where appropriate. | 6, 8, 22, 32 | Compose files and setup docs | Fresh-environment startup evidence | Planned |
+| RT-19 | Preserve raw source JSON separate from normalized events. | 2, 6, 10 | Architecture/dictionary, `data/raw/`, processing modules | Raw-output and normalization tests | Foundation documented; implementation planned |
+| RT-20 | Define a unified event contract with IDs, source/type/time, duration, project, interruption, and metadata. | 2, 9 | `processing/event_contract.py`, `docs/DATA_DICTIONARY.md` | 7 passing contract tests | Day 2 contract verified; physical schema planned |
+| RT-21 | Schedule daily extraction, with dependencies, retries, logging, and raw output. | 6 | `airflow/dags/` | Successful DAG run and logs | Planned |
+| RT-22 | Deploy ClickHouse, model event schema, use timestamp/partition/order strategy, and verify connectivity. | 8–9 | `database/clickhouse/` | Database connectivity and schema/query tests | Planned |
+| RT-23 | Clean, deduplicate, convert timestamps, validate quality, reject invalid data, and load idempotently. | 10–11 | `processing/`, database loader, tests | Data-quality report and idempotency tests | Planned |
+| RT-24 | Show baseline supporting metrics such as commits and IDE hours. | 12 | `analytics/`, `frontend/` | Validated mock-data cards | Planned |
+| RT-25 | Identify uninterrupted flow blocks of at least 90 minutes using documented rules. | 15–16 | Flow methodology, Polars module, tests | Deterministic scenario tests | Planned |
+| RT-26 | Attribute interruptions and analyze context switching. | 18 | `analytics/`, `processing/`, `frontend/` | Attribution and edge-case tests | Planned |
+| RT-27 | Calculate a transparent Context-Switching Tax. | 19 | Metric methodology, SQL/Polars, tests | Formula/edge-case validation | Planned |
+| RT-28 | Build friction charts, activity timeline, interruption breakdowns, and filters. | 20, 25–26 | `frontend/` | Visual/component and integration evidence | Planned |
+| RT-29 | Serve ClickHouse aggregates securely; validate input, restrict CORS, handle errors. | 23–24 | `backend/` | API/security/error tests | Planned |
+| RT-30 | Integrate API with dashboard and provide loading, empty, and error states. | 25 | `frontend/`, `backend/` | End-to-end UI/API tests | Planned |
+| RT-31 | Optimize and measure query/API performance and test end to end. | 13, 26–27 | SQL/API tests, evidence docs | Measured performance and E2E results | Planned |
+| RT-32 | Maintain original, modular, typed, documented code with tests and no unverified claims. | 2–33 | Entire repository; `AGENTS.md` | Code review, test outputs, progress log | Day 2 foundation verified; ongoing |
+| RT-33 | Maintain secure configuration and never commit credentials or confidential internship material. | 2–33 | `.gitignore`, `.env.example`, `AGENTS.md` | Ignore-rule verification and repository review | Day 2 configuration verified; ongoing |
+| RT-34 | Maintain daily evidence and four weekly write-ups. | 2, 7, 14, 21, 28 | `docs/DAILY_PROGRESS.md`, `docs/weekly/` | Completed logs/write-ups | Day 2 evidence complete; weekly work planned |
+| RT-35 | Meet the mid-review’s 10 distinct meaningful commit days and Week 1–2 write-ups without fabricating history. | 1–14 | Daily evidence, weekly docs | Portal and Git history | Day 1 portal-confirmed; future days planned |
+| RT-36 | Deliver source, documentation, report, PPT, evaluation evidence, demo, weekly write-ups, setup guide, and traceability. | 29–33 | `docs/`, report, presentation, demo guide | Final delivery checklist | Planned |
+| RT-37 | Do not add unnecessary machine learning; evaluate analytical correctness and platform quality instead. | 2, 27, 30 | Methodology, testing/report docs | Final review of architecture/evidence | Documented |
+
+## Day 2 verification note
+
+Final Day 2 checks must update only the statuses backed by actual results. No future-day requirement may be marked complete because a design document exists.
