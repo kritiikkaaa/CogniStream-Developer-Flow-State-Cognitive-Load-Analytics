@@ -2,7 +2,7 @@
 
 ## Status
 
-This is the **target design**, not a claim that the platform is operational. On Day 2, only the proposed contract and its tests exist. Source extraction, Airflow, ClickHouse, Polars processing, FastAPI, React, and Tremor.js are scheduled for later days.
+This is the **target design**, not a claim that the platform is operational. On Day 3, the repository includes a deterministic mock GitHub source and an in-memory raw-event extractor, alongside the proposed contract and tests. Airflow, raw-file output, ClickHouse, Polars processing, FastAPI, React, and Tremor.js remain scheduled for later days.
 
 ## Data flow
 
@@ -34,8 +34,8 @@ flowchart LR
 
 | Component | Responsibility | Scheduled implementation |
 | --- | --- | --- |
-| Mock APIs | Generate reproducible, anonymized source-shaped events and realistic interruption scenarios. | Days 3–5 |
-| Python extractors | Read mock provider payloads, add extraction metadata, and write raw JSON without source-code or private-message content. | Days 3–5 |
+| Mock APIs | Generate reproducible, anonymized source-shaped events and realistic interruption scenarios. GitHub commit, pull-request, and repository activity are implemented. | GitHub: Day 3 complete; Slack/IDE/Jira: Days 4–5 |
+| Python extractors | Read mock provider payloads safely. The GitHub extractor validates in-memory raw event shape and privacy constraints; raw JSON output is deferred. | GitHub: Day 3 complete; raw output: Day 6; remaining sources: Days 4–5 |
 | Apache Airflow | Orchestrate daily extraction and later transformation/loading tasks with dependencies, retries, and logs. | Days 6 and 13 |
 | Raw JSON storage | Retain source-faithful, synthetic payloads separately for replay and debugging. | Day 6 |
 | Polars | Validate, clean, deduplicate, normalize timestamps, sessionize activity, and calculate selected analytics. | Days 10 and 16 |
@@ -46,7 +46,7 @@ flowchart LR
 
 ## Event boundaries
 
-1. A source adapter emits a raw, source-specific synthetic payload.
+1. A source adapter emits a raw, source-specific synthetic payload. Day 3 implements this boundary for GitHub only.
 2. Raw JSON is stored independently and tagged with source, extraction time, and run identifier when ingestion is implemented.
 3. The transformer maps privacy-safe data to the unified event contract defined in `DATA_DICTIONARY.md`.
 4. The contract validator rejects invalid, naïve-timezone, or unexpected top-level records. Rejections will be handled and retained separately on Day 11.

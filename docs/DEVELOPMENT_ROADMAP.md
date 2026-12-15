@@ -8,7 +8,7 @@ Only the current day’s tasks may be implemented. Status reflects the repositor
 | --- | --- | --- | --- |
 | 1 | 13 Dec 2026 | Initialize repository and README. | Verified: portal-confirmed; remote history has a 13 Dec README update. |
 | 2 | 14 Dec 2026 | Analyze requirements, audit repository, design architecture and event contract, establish foundation and documentation. | Complete — documentation, configuration, contract validation, and available checks verified. |
-| 3 | 15 Dec 2026 | Implement mock GitHub API, extraction module, fixtures, and tests. | Planned |
+| 3 | 15 Dec 2026 | Implement mock GitHub API, extraction module, fixtures, and tests. | Complete — deterministic mock API, in-memory extractor, fixture, and 13 dedicated tests verified. |
 | 4 | 16 Dec 2026 | Implement mock Slack extraction, notification and CI/CD-alert scenarios, and tests. | Planned |
 | 5 | 17 Dec 2026 | Implement mock VSCode Activity Watch and Jira extraction, fixtures, and tests. | Planned |
 | 6 | 18 Dec 2026 | Configure local Airflow; implement daily ingestion DAG, retries, dependencies, logs, and raw JSON output. | Planned |

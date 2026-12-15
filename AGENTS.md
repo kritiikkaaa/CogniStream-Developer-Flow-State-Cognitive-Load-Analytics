@@ -29,7 +29,7 @@ Only work when the repository root is the CogniStream folder, the branch is `mai
 
 ## Delivery cadence
 
-Follow the day-by-day roadmap exactly. Do not combine future days or claim unimplemented work. Day 1 is the portal-confirmed README initialization. Today’s Day 2 scope is architecture, documentation, event-contract foundation, configuration, and tests only. Read the traceability status before selecting the next task.
+Follow the day-by-day roadmap exactly. Do not combine future days or claim unimplemented work. Day 1 is the portal-confirmed README initialization; determine the active day from the roadmap and current internship date before selecting work. Read the traceability status before selecting the next task.
 
 Update `docs/DAILY_PROGRESS.md` and `docs/REQUIREMENTS_TRACEABILITY.md` with actual commands, evidence, limitations, and status after every development session. Weekly write-ups are created only on their scheduled days.
 

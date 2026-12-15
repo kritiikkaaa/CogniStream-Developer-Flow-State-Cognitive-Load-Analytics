@@ -6,7 +6,7 @@ CogniStream is a developer-focused analytics platform for identifying engineerin
 
 ## Current status
 
-**Day 2 — project foundation (14 December 2026).** The repository currently contains architecture and planning documentation, a proposed normalized event contract, and seven passing deterministic contract tests. No extraction pipelines, Airflow DAGs, ClickHouse deployment, transformation pipeline, API, or dashboard have been implemented yet.
+**Day 3 — mock GitHub ingestion (15 December 2026).** The repository contains the Day 2 architecture and event-contract foundation plus a deterministic, seed-configurable mock GitHub API, an in-memory raw-event extractor, representative safe fixtures, and 20 passing tests. No Airflow DAG, raw-file output, ClickHouse deployment, transformation pipeline, API, or dashboard has been implemented yet.
 
 ## Planned architecture
 
@@ -16,7 +16,7 @@ Mock developer sources → Python extractors → Airflow daily runs → raw JSON
 → FastAPI aggregation API → React + Tremor.js dashboard
 ```
 
-The mock sources will model GitHub, Slack, VSCode Activity Watch, and Jira events using deterministic, anonymized synthetic data. Raw source JSON will remain separate from the normalized unified-event contract.
+The mock sources will model GitHub, Slack, VSCode Activity Watch, and Jira events using deterministic, anonymized synthetic data. The Day 3 GitHub implementation emits commit, pull-request, and repository-activity events in memory. Raw source JSON will remain separate from the normalized unified-event contract; scheduled raw-file output begins on Day 6.
 
 ## Planned technology stack
 
@@ -39,7 +39,7 @@ The mock sources will model GitHub, Slack, VSCode Activity Watch, and Jira event
 
 ## Foundation verification
 
-The Day 2 contract tests use only the Python standard library:
+The Day 2–3 tests use only the Python standard library:
 
 ```bash
 python3 -m unittest discover -s tests -v

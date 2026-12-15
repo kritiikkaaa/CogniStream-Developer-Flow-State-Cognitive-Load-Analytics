@@ -1,0 +1,45 @@
+{
+  "fixture_metadata": {
+    "source": "github",
+    "synthetic": true,
+    "seed": 20261214,
+    "description": "Representative privacy-safe raw GitHub activity for Day 3 tests."
+  },
+  "events": [
+    {
+      "id": "fixture-github-001",
+      "type": "PushEvent",
+      "created_at": "2026-12-15T04:00:00Z",
+      "actor": {"login": "dev_001", "anonymized": true},
+      "organization": {"id": "team_alpha", "anonymized": true},
+      "repository": {"id": "proj_cognistream", "name": "proj_cognistream"},
+      "payload": {
+        "ref": "refs/heads/main",
+        "size": 2,
+        "distinct_size": 2,
+        "commit_ids": ["synthetic-commit-fixture-1", "synthetic-commit-fixture-2"]
+      },
+      "synthetic": true
+    },
+    {
+      "id": "fixture-github-002",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-15T04:20:00Z",
+      "actor": {"login": "dev_001", "anonymized": true},
+      "organization": {"id": "team_alpha", "anonymized": true},
+      "repository": {"id": "proj_cognistream", "name": "proj_cognistream"},
+      "payload": {"action": "opened", "pull_request_number": 241, "draft": false},
+      "synthetic": true
+    },
+    {
+      "id": "fixture-github-003",
+      "type": "RepositoryActivityEvent",
+      "created_at": "2026-12-15T04:35:00Z",
+      "actor": {"login": "dev_001", "anonymized": true},
+      "organization": {"id": "team_alpha", "anonymized": true},
+      "repository": {"id": "proj_cognistream", "name": "proj_cognistream"},
+      "payload": {"action": "branch_protection_updated"},
+      "synthetic": true
+    }
+  ]
+}
