@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-This is the Day 2 proposal for a source-neutral normalized event contract. It is validated by `processing/event_contract.py`, but it is **not yet** a deployed ClickHouse schema or a completed transformation pipeline. Day 3's GitHub extractor keeps source-shaped records in memory and deliberately does not map them here. The Week 2 schema may add audit columns and physical storage choices without weakening these privacy or timestamp rules.
+This is the Day 2 proposal for a source-neutral normalized event contract. It is validated by `processing/event_contract.py`, but it is **not yet** a deployed ClickHouse schema or a completed transformation pipeline. Days 3–4 GitHub and Slack extractors keep source-shaped records in memory and deliberately do not map them here. The Week 2 schema may add audit columns and physical storage choices without weakening these privacy or timestamp rules.
 
 ## Normalized event contract
 
@@ -33,10 +33,10 @@ The contract accepts no other top-level fields. This forces source-specific, saf
 | Source | Example event types | Safe metadata examples | Excluded data |
 | --- | --- | --- | --- |
 | GitHub | `commit_created`, `pull_request_opened`, `repository_activity` | synthetic repository alias, PR state, commit count | source diff, commit message body, real account identity |
-| Slack | `notification_received`, `mention_received`, `ci_cd_alert_received` | channel class, alert class, synthetic notification ID | message text, private channel name, participant identities |
+| Slack | `notification_received`, `message_received`, `mention_received`, `ci_cd_alert_received` | channel class, alert class, synthetic notification ID | message text, private channel name, participant identities |
 | VSCode Activity Watch | `coding_session`, `idle_started`, `application_switched` | application category, session marker | file paths, source code, keystrokes |
 | Jira | `ticket_transitioned`, `ticket_started`, `ticket_completed` | synthetic ticket type, transition type | ticket description, real assignee identity |
 
 ## Raw payload separation
 
-The Day 3 GitHub extractor validates source-shaped synthetic records in memory. Future extractors and the Day 6 orchestration work will write source-shaped synthetic records as raw JSON. Normalization will read those records and emit the contract above. Raw payloads must not be embedded in `metadata`, and the dashboard/API must use aggregates rather than raw records. Paths, retention, and rejected-record handling will be implemented in the scheduled Day 6 and Day 11 work.
+The Day 3 GitHub and Day 4 Slack extractors validate source-shaped synthetic records in memory. Future extractors and the Day 6 orchestration work will write source-shaped synthetic records as raw JSON. Normalization will read those records and emit the contract above. Raw payloads must not be embedded in `metadata`, and the dashboard/API must use aggregates rather than raw records. Paths, retention, and rejected-record handling will be implemented in the scheduled Day 6 and Day 11 work.

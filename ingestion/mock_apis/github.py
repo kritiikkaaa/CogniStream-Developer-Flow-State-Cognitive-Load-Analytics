@@ -10,12 +10,17 @@ from __future__ import annotations
 
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
-import os
 import random
 from typing import Any, Dict, List, Optional
 
+from ingestion.mock_apis._shared import (
+    DEFAULT_SYNTHETIC_SEED,
+    resolve_synthetic_seed,
+    validate_anonymized_identifier as _validate_anonymized_identifier,
+)
 
-DEFAULT_GITHUB_SEED = 20261214
+
+DEFAULT_GITHUB_SEED = DEFAULT_SYNTHETIC_SEED
 GITHUB_SOURCE = "github"
 _BASE_EVENT_TIME = datetime(2026, 12, 15, 4, 0, tzinfo=timezone.utc)
 _REPOSITORY_ACTIVITY_ACTIONS = (
@@ -165,24 +170,6 @@ class MockGitHubAPI:
         }
 
 
-def resolve_synthetic_seed(seed: Optional[int] = None) -> int:
-    """Resolve a non-negative seed from an argument or environment variable."""
-    candidate: Any = seed
-    if candidate is None:
-        candidate = os.getenv("COGNISTREAM_SYNTHETIC_SEED", DEFAULT_GITHUB_SEED)
-
-    if isinstance(candidate, (bool, float)):
-        raise ValueError("Synthetic seed must be a non-negative integer.")
-    try:
-        resolved_seed = int(candidate)
-    except (TypeError, ValueError) as exc:
-        raise ValueError("Synthetic seed must be a non-negative integer.") from exc
-
-    if resolved_seed < 0:
-        raise ValueError("Synthetic seed must be a non-negative integer.")
-    return resolved_seed
-
-
 def _event_id(seed: int, event_nonce: int, sequence: int) -> str:
     return f"mock-github-{seed}-{event_nonce}-{sequence:03d}"
 
@@ -190,14 +177,3 @@ def _event_id(seed: int, event_nonce: int, sequence: int) -> str:
 def _utc_timestamp(minutes_after_start: int) -> str:
     timestamp = _BASE_EVENT_TIME + timedelta(minutes=minutes_after_start)
     return timestamp.isoformat().replace("+00:00", "Z")
-
-
-def _validate_anonymized_identifier(
-    value: Any, field_name: str, expected_prefix: str
-) -> None:
-    if not isinstance(value, str) or not value.strip():
-        raise ValueError(f"{field_name} must be a non-empty anonymized identifier.")
-    if not value.startswith(expected_prefix):
-        raise ValueError(
-            f"{field_name} must start with '{expected_prefix}' to remain anonymized."
-        )

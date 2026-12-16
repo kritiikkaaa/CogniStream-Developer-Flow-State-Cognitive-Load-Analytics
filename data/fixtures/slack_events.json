@@ -1,0 +1,71 @@
+{
+  "fixture_metadata": {
+    "source": "slack",
+    "synthetic": true,
+    "seed": 20261214,
+    "description": "Representative privacy-safe raw Slack activity for Day 4 tests."
+  },
+  "events": [
+    {
+      "id": "fixture-slack-001",
+      "type": "NotificationEvent",
+      "created_at": "2026-12-16T04:00:00Z",
+      "recipient": {"id": "dev_001", "anonymized": true},
+      "workspace": {"id": "team_alpha", "anonymized": true},
+      "channel": {"id": "channel_team_alpha_engineering", "classification": "team"},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "payload": {
+        "notification_class": "thread_update",
+        "priority": "normal",
+        "message_reference": "synthetic-slack-fixture-1"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "fixture-slack-002",
+      "type": "MessageEvent",
+      "created_at": "2026-12-16T04:12:00Z",
+      "recipient": {"id": "dev_001", "anonymized": true},
+      "workspace": {"id": "team_alpha", "anonymized": true},
+      "channel": {"id": "channel_team_alpha_engineering", "classification": "team"},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "payload": {
+        "message_kind": "team_update",
+        "delivery": "metadata_only",
+        "message_reference": "synthetic-slack-fixture-2"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "fixture-slack-003",
+      "type": "MentionEvent",
+      "created_at": "2026-12-16T04:20:00Z",
+      "recipient": {"id": "dev_001", "anonymized": true},
+      "workspace": {"id": "team_alpha", "anonymized": true},
+      "channel": {"id": "channel_team_alpha_engineering", "classification": "team"},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "payload": {
+        "mention_scope": "channel",
+        "recipient_role": "developer",
+        "message_reference": "synthetic-slack-fixture-3"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "fixture-slack-004",
+      "type": "CICDAlertEvent",
+      "created_at": "2026-12-16T04:30:00Z",
+      "recipient": {"id": "dev_001", "anonymized": true},
+      "workspace": {"id": "team_alpha", "anonymized": true},
+      "channel": {"id": "channel_team_alpha_engineering", "classification": "team"},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "payload": {
+        "alert_source": "automated_ci_cd",
+        "pipeline_id": "synthetic-pipeline-517",
+        "status": "failed",
+        "alert_severity": "high"
+      },
+      "synthetic": true
+    }
+  ]
+}
