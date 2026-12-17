@@ -71,7 +71,7 @@ The platform may show commits and ticket activity as supporting context, but mus
 
 | Item | Day 2 decision or assumption | Resolution day |
 | --- | --- | --- |
-| Data access | No real provider APIs will be called by default. Day 3 delivers synthetic GitHub activity and Day 4 delivers synthetic Slack metadata; IDE and Jira scenarios remain scheduled for Day 5. | Days 3–5 |
+| Data access | No real provider APIs will be called by default. Days 3–5 deliver synthetic GitHub, Slack, VSCode Activity Watch, and Jira metadata; no real provider data is collected. | Days 3–5 |
 | Event contract | The proposed contract is source-neutral and UTC-normalized. The physical ClickHouse schema remains a Week 2 decision. | Day 9 |
 | Flow rules | A 90-minute threshold is required, but exact idle/session/interruption rules must be documented before calculations. | Day 15 |
 | Context-Switching Tax | Its formula is not specified by the brief and will be transparent, documented, and edge-case tested rather than inferred from the 40% example. | Day 19 |

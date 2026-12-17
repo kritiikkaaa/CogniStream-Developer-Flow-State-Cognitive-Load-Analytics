@@ -1,0 +1,54 @@
+{
+  "fixture_metadata": {
+    "source": "vscode_activitywatch",
+    "synthetic": true,
+    "seed": 20261214,
+    "description": "Representative privacy-safe VSCode Activity Watch activity for Day 5 tests."
+  },
+  "events": [
+    {
+      "id": "fixture-activitywatch-001",
+      "type": "CodingSessionEvent",
+      "created_at": "2026-12-17T04:00:00Z",
+      "duration_seconds": 5400,
+      "developer": {"id": "dev_001", "anonymized": true},
+      "team": {"id": "team_alpha", "anonymized": true},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "payload": {
+        "activity_category": "coding",
+        "application_category": "ide",
+        "editor": "vscode"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "fixture-activitywatch-002",
+      "type": "IdleEvent",
+      "created_at": "2026-12-17T05:30:00Z",
+      "duration_seconds": 600,
+      "developer": {"id": "dev_001", "anonymized": true},
+      "team": {"id": "team_alpha", "anonymized": true},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "payload": {
+        "activity_category": "idle",
+        "idle_signal": "activitywatch_idle"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "fixture-activitywatch-003",
+      "type": "ApplicationSwitchEvent",
+      "created_at": "2026-12-17T05:40:00Z",
+      "duration_seconds": 0,
+      "developer": {"id": "dev_001", "anonymized": true},
+      "team": {"id": "team_alpha", "anonymized": true},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "payload": {
+        "from_application_category": "ide",
+        "to_application_category": "browser",
+        "switch_reason": "context_change"
+      },
+      "synthetic": true
+    }
+  ]
+}

@@ -10,7 +10,7 @@ Only the current day’s tasks may be implemented. Status reflects the repositor
 | 2 | 14 Dec 2026 | Analyze requirements, audit repository, design architecture and event contract, establish foundation and documentation. | Complete — documentation, configuration, contract validation, and available checks verified. |
 | 3 | 15 Dec 2026 | Implement mock GitHub API, extraction module, fixtures, and tests. | Complete — deterministic mock API, in-memory extractor, fixture, and 13 dedicated tests verified. |
 | 4 | 16 Dec 2026 | Implement mock Slack extraction, notification and CI/CD-alert scenarios, and tests. | Complete — deterministic mock API, in-memory extractor, fixture, and 12 dedicated tests verified. |
-| 5 | 17 Dec 2026 | Implement mock VSCode Activity Watch and Jira extraction, fixtures, and tests. | Planned |
+| 5 | 17 Dec 2026 | Implement mock VSCode Activity Watch and Jira extraction, fixtures, and tests. | Complete — deterministic mock APIs, in-memory extractors, fixtures, and 24 dedicated tests verified. |
 | 6 | 18 Dec 2026 | Configure local Airflow; implement daily ingestion DAG, retries, dependencies, logs, and raw JSON output. | Planned |
 | 7 | 19 Dec 2026 | Initialize React and Tremor.js; scaffold dashboard, validate Week 1, and prepare Week 1 write-up. | Planned |
 | 8 | 20 Dec 2026 | Deploy ClickHouse and verify connectivity. | Planned |

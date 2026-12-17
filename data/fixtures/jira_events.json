@@ -1,0 +1,55 @@
+{
+  "fixture_metadata": {
+    "source": "jira",
+    "synthetic": true,
+    "seed": 20261214,
+    "description": "Representative privacy-safe Jira state transitions for Day 5 tests."
+  },
+  "events": [
+    {
+      "id": "fixture-jira-001",
+      "type": "TicketStartedEvent",
+      "created_at": "2026-12-17T07:00:00Z",
+      "actor": {"id": "dev_001", "anonymized": true},
+      "team": {"id": "team_alpha", "anonymized": true},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "ticket": {"id": "ticket_241", "issue_type": "story", "anonymized": true},
+      "payload": {
+        "transition_type": "start",
+        "from_status": "todo",
+        "to_status": "in_progress"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "fixture-jira-002",
+      "type": "TicketTransitionEvent",
+      "created_at": "2026-12-17T07:45:00Z",
+      "actor": {"id": "dev_001", "anonymized": true},
+      "team": {"id": "team_alpha", "anonymized": true},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "ticket": {"id": "ticket_241", "issue_type": "story", "anonymized": true},
+      "payload": {
+        "transition_type": "status_change",
+        "from_status": "in_progress",
+        "to_status": "in_review"
+      },
+      "synthetic": true
+    },
+    {
+      "id": "fixture-jira-003",
+      "type": "TicketCompletedEvent",
+      "created_at": "2026-12-17T08:30:00Z",
+      "actor": {"id": "dev_001", "anonymized": true},
+      "team": {"id": "team_alpha", "anonymized": true},
+      "project": {"id": "proj_cognistream", "anonymized": true},
+      "ticket": {"id": "ticket_241", "issue_type": "story", "anonymized": true},
+      "payload": {
+        "transition_type": "complete",
+        "from_status": "in_review",
+        "to_status": "done"
+      },
+      "synthetic": true
+    }
+  ]
+}
