@@ -1,0 +1,20 @@
+name: cognistream-airflow
+
+services:
+  airflow:
+    image: "${AIRFLOW_IMAGE:-apache/airflow:3.4.1}"
+    command: ["airflow", "standalone"]
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__LOGGING__BASE_LOG_FOLDER: /opt/airflow/logs
+      COGNISTREAM_RAW_DATA_DIR: /opt/airflow/project/data/raw
+      COGNISTREAM_SYNTHETIC_SEED: "${COGNISTREAM_SYNTHETIC_SEED:-20261214}"
+      PYTHONPATH: /opt/airflow/project
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - ./logs:/opt/airflow/logs
+      - ../:/opt/airflow/project:ro
+      - ../data/raw:/opt/airflow/project/data/raw

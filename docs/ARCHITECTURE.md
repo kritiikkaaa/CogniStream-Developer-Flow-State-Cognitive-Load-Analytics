@@ -2,7 +2,7 @@
 
 ## Status
 
-This is the **target design**, not a claim that the platform is operational. On Day 5, the repository includes deterministic mock GitHub, Slack, VSCode Activity Watch, and Jira sources with in-memory raw-event extractors, alongside the proposed contract and tests. Airflow, raw-file output, ClickHouse, Polars processing, FastAPI, React, and Tremor.js remain scheduled for later days.
+This is the **target design**, not a claim that the platform is operational. On Day 6, the repository includes deterministic mock sources, in-memory extractors, a daily Airflow DAG, Docker Compose configuration, and raw-event persistence code. Docker Compose validates successfully, but the local Docker daemon is unavailable, so Airflow containers and a DAG run remain unverified. ClickHouse, Polars processing, FastAPI, React, and Tremor.js remain scheduled for later days.
 
 ## Data flow
 
@@ -36,8 +36,8 @@ flowchart LR
 | --- | --- | --- |
 | Mock APIs | Generate reproducible, anonymized source-shaped events and realistic interruption scenarios. GitHub, Slack, VSCode Activity Watch, and Jira mock-source coverage is implemented. | Days 3–5 complete |
 | Python extractors | Read mock provider payloads safely. All four source extractors validate in-memory raw event shape and privacy constraints; raw JSON output is deferred. | Days 3–5 complete; raw output: Day 6 |
-| Apache Airflow | Orchestrate daily extraction and later transformation/loading tasks with dependencies, retries, and logs. | Days 6 and 13 |
-| Raw JSON storage | Retain source-faithful, synthetic payloads separately for replay and debugging. | Day 6 |
+| Apache Airflow | Orchestrate daily extraction with parallel source tasks, retries, task logs, and a final raw-output manifest task. | Day 6 configuration and static validation complete; container runtime blocked; Day 13 integration planned |
+| Raw JSON storage | Atomically retain source-faithful, synthetic payload envelopes separately for replay and debugging. | Day 6 writer/unit tests complete; Airflow-run output blocked pending Docker daemon |
 | Polars | Validate, clean, deduplicate, normalize timestamps, sessionize activity, and calculate selected analytics. | Days 10 and 16 |
 | ClickHouse | Store and query high-volume timestamped normalized events using a partitioning and ordering strategy designed on Day 9. | Days 8–13 |
 | SQL analytics | Provide reproducible developer/team aggregates, flow blocks, interruption attribution, and context-switch calculations. | Days 12 and 17–19 |
@@ -47,7 +47,7 @@ flowchart LR
 ## Event boundaries
 
 1. A source adapter emits a raw, source-specific synthetic payload. Days 3–5 implement this boundary for GitHub, Slack, VSCode Activity Watch, and Jira.
-2. Raw JSON is stored independently and tagged with source, extraction time, and run identifier when ingestion is implemented.
+2. The Day 6 raw writer stores each source independently with source, extraction time, and sanitized run identifier. Its temporary-directory tests pass; container-run output awaits Docker runtime availability.
 3. The transformer maps privacy-safe data to the unified event contract defined in `DATA_DICTIONARY.md`.
 4. The contract validator rejects invalid, naïve-timezone, or unexpected top-level records. Rejections will be handled and retained separately on Day 11.
 5. Valid normalized events are loaded idempotently into ClickHouse.

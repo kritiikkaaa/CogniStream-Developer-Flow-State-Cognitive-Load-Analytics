@@ -75,5 +75,5 @@ The platform may show commits and ticket activity as supporting context, but mus
 | Event contract | The proposed contract is source-neutral and UTC-normalized. The physical ClickHouse schema remains a Week 2 decision. | Day 9 |
 | Flow rules | A 90-minute threshold is required, but exact idle/session/interruption rules must be documented before calculations. | Day 15 |
 | Context-Switching Tax | Its formula is not specified by the brief and will be transparent, documented, and edge-case tested rather than inferred from the 40% example. | Day 19 |
-| Runtime versions | Day 2 avoids installing the full stack. Python 3.9.6 can run today’s standard-library tests; compatibility of the scheduled Airflow stack will be resolved before Airflow implementation. | Day 6 |
+| Runtime versions | Apache Airflow 3.4.1 requires Python 3.11+; host Python 3.9.6 is therefore not used. Day 6 provides a Docker Compose runtime with the official Airflow image, but the local Docker daemon is unavailable and must be started before runtime validation. | Day 6 follow-up |
 | Dashboard screenshot | The supplied screenshot was reviewed as progress evidence; no local screenshot asset is stored in this repository. | N/A |

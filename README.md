@@ -6,7 +6,7 @@ CogniStream is a developer-focused analytics platform for identifying engineerin
 
 ## Current status
 
-**Day 5 — complete mock-source ingestion (17 December 2026).** The repository contains the Day 2 architecture and event-contract foundation plus deterministic, seed-configurable mock APIs and in-memory extractors for GitHub, Slack, VSCode Activity Watch, and Jira. It includes representative safe fixtures and 56 passing tests. No Airflow DAG, raw-file output, ClickHouse deployment, transformation pipeline, API, or dashboard has been implemented yet.
+**Day 6 — Airflow raw-ingestion orchestration (18 December 2026).** The repository contains deterministic mock APIs/extractors for all four sources plus a daily Airflow TaskFlow DAG, Docker Compose development configuration, atomic raw-JSON writer, and 65 passing tests. Docker Compose configuration is valid, but the Docker daemon is unavailable locally, so no Airflow container or DAG run is claimed yet.
 
 ## Planned architecture
 
@@ -16,7 +16,7 @@ Mock developer sources → Python extractors → Airflow daily runs → raw JSON
 → FastAPI aggregation API → React + Tremor.js dashboard
 ```
 
-The mock sources model GitHub, Slack, VSCode Activity Watch, and Jira events using deterministic, anonymized synthetic data. GitHub emits commit, pull-request, and repository-activity events; Slack emits notification, message metadata, mention, and automated CI/CD-alert events; Activity Watch emits coding-session, idle, and application-switch events; and Jira emits ticket start, transition, and completion events. All remain in memory. Raw source JSON will remain separate from the normalized unified-event contract; scheduled raw-file output begins on Day 6.
+The mock sources model GitHub, Slack, VSCode Activity Watch, and Jira events using deterministic, anonymized synthetic data. GitHub emits commit, pull-request, and repository-activity events; Slack emits notification, message metadata, mention, and automated CI/CD-alert events; Activity Watch emits coding-session, idle, and application-switch events; and Jira emits ticket start, transition, and completion events. The Day 6 DAG writes each source as an atomic raw JSON envelope before any normalization. The local container runtime must be started before that scheduled path can execute.
 
 ## Planned technology stack
 

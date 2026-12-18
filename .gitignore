@@ -27,6 +27,8 @@ frontend/.vite/
 airflow/logs/
 airflow/airflow.db
 airflow/standalone_admin_password.txt
+airflow/config/
+airflow/plugins/
 
 # Docker and local data volumes
 data/raw/**
