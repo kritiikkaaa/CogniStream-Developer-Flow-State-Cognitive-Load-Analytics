@@ -2,7 +2,7 @@
 
 ## Status
 
-This is the **target design**, not a claim that the platform is operational. On Day 6, the repository includes deterministic mock sources, in-memory extractors, a daily Airflow DAG, Docker Compose configuration, and raw-event persistence code. Docker Compose validates successfully, but the local Docker daemon is unavailable, so Airflow containers and a DAG run remain unverified. ClickHouse, Polars processing, FastAPI, React, and Tremor.js remain scheduled for later days.
+This is the **target design**, not a claim that the platform is operational. On Day 7, the repository includes deterministic mock sources, in-memory extractors, a daily Airflow DAG, Docker Compose configuration, raw-event persistence code, and a Vite React/Tremor dashboard shell. The shell renders safe, fixed fixture-count previews only; it is not connected to an API and does not calculate developer metrics. Docker Compose validates successfully, but the local Docker daemon is unavailable, so Airflow containers and a DAG run remain unverified. ClickHouse, Polars processing, production dashboard metrics, and FastAPI remain scheduled for later days.
 
 ## Data flow
 
@@ -42,7 +42,7 @@ flowchart LR
 | ClickHouse | Store and query high-volume timestamped normalized events using a partitioning and ordering strategy designed on Day 9. | Days 8–13 |
 | SQL analytics | Provide reproducible developer/team aggregates, flow blocks, interruption attribution, and context-switch calculations. | Days 12 and 17–19 |
 | FastAPI | Provide authenticated/configured, aggregated, validated, error-safe data endpoints without exposing raw private data. | Days 22–24 |
-| React + Tremor.js | Present metrics, timelines, breakdowns, filters, states, and evidence-derived findings. | Days 7, 12, and 20–26 |
+| React + Tremor.js | Day 7 provides a tested Vite/React/Tailwind/Tremor shell with static synthetic fixture previews and an explicit analytics-pending state. It will later present validated metrics, timelines, breakdowns, filters, and API states. | Static scaffold: Day 7 complete; metrics: Day 12; advanced UI/API work: Days 20–26 |
 
 ## Event boundaries
 
@@ -51,7 +51,7 @@ flowchart LR
 3. The transformer maps privacy-safe data to the unified event contract defined in `DATA_DICTIONARY.md`.
 4. The contract validator rejects invalid, naïve-timezone, or unexpected top-level records. Rejections will be handled and retained separately on Day 11.
 5. Valid normalized events are loaded idempotently into ClickHouse.
-6. The analytical layer returns aggregates and documented proxies, never raw source content, to FastAPI and the dashboard.
+6. The analytical layer returns aggregates and documented proxies, never raw source content, to FastAPI and the dashboard. Until that layer exists, the Day 7 frontend shows only safe fixed fixture counts and must not be represented as an analytical result.
 
 ## Data and privacy design
 
@@ -64,4 +64,4 @@ flowchart LR
 
 ## Local-environment direction
 
-Docker Compose is the intended reproducibility boundary once Airflow, ClickHouse, backend, and frontend services are introduced. Day 2 intentionally does not deploy service containers or install the complete future stack. Version compatibility and container configuration must be recorded when those components are implemented.
+Docker Compose is the intended reproducibility boundary once Airflow, ClickHouse, backend, and frontend services are introduced. The Day 7 frontend is currently a standalone Vite development/build project and is not containerized. Its pinned dependency versions and lockfile make the isolated frontend build reproducible; full-stack container composition is scheduled later.

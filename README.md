@@ -6,7 +6,7 @@ CogniStream is a developer-focused analytics platform for identifying engineerin
 
 ## Current status
 
-**Day 6 — Airflow raw-ingestion orchestration (18 December 2026).** The repository contains deterministic mock APIs/extractors for all four sources plus a daily Airflow TaskFlow DAG, Docker Compose development configuration, atomic raw-JSON writer, and 65 passing tests. Docker Compose configuration is valid, but the Docker daemon is unavailable locally, so no Airflow container or DAG run is claimed yet.
+**Day 7 — React and Tremor.js scaffold (19 December 2026).** The repository contains deterministic mock APIs/extractors for all four sources, a daily Airflow TaskFlow DAG and raw-JSON writer, plus a Vite React dashboard shell using Tremor components. The dashboard renders clearly labelled synthetic fixture previews only; it makes no flow-state, cognitive-load, or productivity claim. The Week 1 checks include 65 passing Python tests and 5 passing frontend tests. Docker Compose configuration is valid, but the Docker daemon is unavailable locally, so no Airflow container or DAG run is claimed yet.
 
 ## Planned architecture
 
@@ -44,5 +44,20 @@ The Day 2–3 tests use only the Python standard library:
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+## Frontend scaffold
+
+The Day 7 dashboard lives in `frontend/`. It uses pinned React 18, Vite, Tailwind CSS, and Tremor dependencies recorded in `frontend/package.json` and `frontend/package-lock.json`. It deliberately uses fixed, safe fixture counts to validate the page structure; it does not fetch raw records, call an API, or calculate any analytic result.
+
+```bash
+cd frontend
+npm ci
+npm run check
+npm test
+npm run build
+npm run dev
+```
+
+The local development server binds to `127.0.0.1:5173`. Baseline supporting metrics are scheduled for Day 12 after ClickHouse storage and validated transformations exist.
 
 See `AGENTS.md` before continuing the project in a future session. Do not commit `.env`, private API credentials, assignment letters, personal details, or real developer telemetry.

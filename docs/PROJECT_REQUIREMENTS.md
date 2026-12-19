@@ -76,4 +76,5 @@ The platform may show commits and ticket activity as supporting context, but mus
 | Flow rules | A 90-minute threshold is required, but exact idle/session/interruption rules must be documented before calculations. | Day 15 |
 | Context-Switching Tax | Its formula is not specified by the brief and will be transparent, documented, and edge-case tested rather than inferred from the 40% example. | Day 19 |
 | Runtime versions | Apache Airflow 3.4.1 requires Python 3.11+; host Python 3.9.6 is therefore not used. Day 6 provides a Docker Compose runtime with the official Airflow image, but the local Docker daemon is unavailable and must be started before runtime validation. | Day 6 follow-up |
+| Frontend versions | Day 7 pins React 18.3.1 because the stable `@tremor/react` 3.18.7 peer requirement is React 18. The Vite/Tailwind/TypeScript toolchain and exact transitive versions are committed in `frontend/package-lock.json`. | Day 7 complete; upgrades reviewed when needed |
 | Dashboard screenshot | The supplied screenshot was reviewed as progress evidence; no local screenshot asset is stored in this repository. | N/A |
